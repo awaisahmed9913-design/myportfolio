@@ -1,0 +1,60 @@
+"use client";
+import { useState } from "react";
+
+const links = [
+  { label: "Home", href: "#home" },
+  { label: "Services", href: "#services" },
+  { label: "Work", href: "#work" },
+  { label: "Process", href: "#process" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
+
+export default function Nav() {
+  const [active, setActive] = useState("Home");
+
+  return (
+    <aside className="fixed left-0 top-0 h-screen w-64 bg-[#111111] border-r border-white/6 flex flex-col z-50">
+      {/* Logo */}
+      <div className="px-8 pt-10 pb-8 border-b border-white/6">
+        <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center mb-5">
+          <span className="text-black font-bold text-lg" style={{fontFamily:"'Playfair Display',serif"}}>A</span>
+        </div>
+        <div className="text-white font-medium text-[15px] leading-tight">Awais Ahmed</div>
+        <div className="text-white/40 text-[12px] mt-1">AI & Process Specialist</div>
+      </div>
+
+      {/* Nav links */}
+      <nav className="flex-1 px-4 py-6 flex flex-col gap-1">
+        {links.map((l) => (
+          <a
+            key={l.label}
+            href={l.href}
+            onClick={() => setActive(l.label)}
+            className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-[13px] font-medium transition-all ${
+              active === l.label
+                ? "bg-white text-black"
+                : "text-white/50 hover:text-white hover:bg-white/6"
+            }`}
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
+
+      {/* Bottom */}
+      <div className="px-6 py-6 border-t border-white/6">
+        <div className="flex items-center gap-2 mb-4">
+          <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-[12px] text-white/50">Available for projects</span>
+        </div>
+        <a
+          href="mailto:ai.thenextworld76@gmail.com"
+          className="block w-full text-center bg-white text-black text-[13px] font-medium py-2.5 rounded-xl hover:bg-white/90 transition-colors"
+        >
+          Book a call
+        </a>
+      </div>
+    </aside>
+  );
+}

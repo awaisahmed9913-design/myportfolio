@@ -1,0 +1,77 @@
+const tags = ["Lean Six Sigma BB", "Claude AI", "OpenAI", "Make", "n8n", "Zapier", "DMAIC"];
+
+export default function Hero() {
+  return (
+    <section id="home" className="min-h-screen flex flex-col justify-between p-12 border-b border-white/6">
+      {/* Top label */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2 text-[11px] text-white/30 uppercase tracking-widest">
+          <span className="w-4 h-px bg-white/20" />
+          Enterprise AI Automation
+        </div>
+        <div className="text-[11px] text-white/30 uppercase tracking-widest">Lahore, PK</div>
+      </div>
+
+      {/* Center */}
+      <div className="py-16">
+        <div className="inline-flex items-center gap-2 bg-white/6 border border-white/10 rounded-full px-4 py-1.5 text-[12px] text-white/60 mb-10">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          Open to enterprise projects globally
+        </div>
+        <h1 className="text-[80px] leading-[1.0] tracking-tight text-white mb-8" style={{fontFamily:"'Playfair Display',serif"}}>
+          Enterprise<br />
+          AI that<br />
+          <em className="text-white/30">actually</em><br />
+          works.
+        </h1>
+        <p className="text-[16px] text-white/50 leading-relaxed font-light max-w-lg mb-10">
+          I&apos;m a <span className="text-white font-medium">Lean Six Sigma Black Belt</span> and AI Automation Specialist.
+          I fix broken processes first — then build AI automation on top. Deployed across a
+          <span className="text-white font-medium"> 500-branch enterprise</span>.
+        </p>
+        <div className="flex gap-3">
+          <a
+            href="mailto:ai.thenextworld76@gmail.com"
+            className="bg-white text-black text-[13px] font-medium px-6 py-3 rounded-full hover:bg-white/90 transition-colors"
+          >
+            Book a discovery call →
+          </a>
+          <a
+            href="https://www.upwork.com/freelancers/~01981b6b9dc11a428e?mp_source=share"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[13px] text-white/50 px-6 py-3 rounded-full border border-white/10 hover:border-white/25 hover:text-white transition-all"
+          >
+            View Upwork profile
+          </a>
+        </div>
+      </div>
+
+      {/* Bottom stats + tags */}
+      <div>
+        {/* Stats row */}
+        <div className="grid grid-cols-4 gap-4 mb-8">
+          {[
+            { n: "500+", l: "Branches impacted" },
+            { n: "5+", l: "Years enterprise ops" },
+            { n: "10+", l: "Workflows automated" },
+            { n: "BB", l: "Six Sigma certified" },
+          ].map((s) => (
+            <div key={s.l} className="bg-white/4 border border-white/6 rounded-2xl p-5">
+              <div className="text-[28px] font-medium text-white mb-1" style={{fontFamily:"'Playfair Display',serif"}}>{s.n}</div>
+              <div className="text-[12px] text-white/40">{s.l}</div>
+            </div>
+          ))}
+        </div>
+        {/* Tags */}
+        <div className="flex flex-wrap gap-2">
+          {tags.map((t) => (
+            <span key={t} className="text-[12px] text-white/40 px-3 py-1.5 rounded-full border border-white/8">
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

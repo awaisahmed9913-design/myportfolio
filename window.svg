@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Awais Ahmed — Enterprise AI & Process Automation",
+  description: "Lean Six Sigma Black Belt & AI Automation Specialist. I fix broken processes, then automate them with Claude, OpenAI, Make, and n8n.",
+  keywords: ["AI Automation", "Process Optimization", "Lean Six Sigma", "Workflow Automation", "Claude AI", "OpenAI", "Make", "n8n", "Zapier", "Enterprise AI"],
+  openGraph: {
+    title: "Awais Ahmed — Enterprise AI & Process Automation",
+    description: "Lean Six Sigma Black Belt & AI Automation Specialist with 500+ branch enterprise experience.",
+    type: "website",
+  },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Geist:wght@300;400;500&display=swap" rel="stylesheet" />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
